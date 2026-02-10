@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background-color: #ffffff;
+      padding: 20px;
+    }
+    .upi-container {
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0;
+    }
+    .upi-label {
+      font-size: 14px;
+      color: #555;
+    }
+    .upi-id {
+      font-size: 14px;
+      color: #b22222;
+    }
+    .k2-copy-button {
+      height: 28px;
+      padding: 0 10px;
+      color: #00bcd4;
+      background: #f0f8ff;
+      border: 1px solid #00bcd4;
+      border-radius: 5px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .k2-copy-button:hover {
+      background-color: #00bcd4;
+      color: #fff;
+    }
+    .qr-code {
+      text-align: center;
+      margin: 15px 0;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(2, 150px);
+      gap: 15px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    .button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: white;
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      transition: 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .button:hover {
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+    .utr-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .utr-form label {
+      font-size: 14px;
+      color: #555;
+    }
+    .utr-form input[type="text"] {
+      width: 160px;
+      padding: 5px 8px;
+      border: 1px solid #bbb;
+      border-radius: 2px;
+      font-size: 13px;
+    }
+    .utr-form button {
+      padding: 6px 12px;
+      background-color: #00b8e6;
+      border: none;
+      color: white;
+      font-size: 13px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .info-message {
+      color: red;
+      font-size: 14px;
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div style="max-width: 400px; margin: auto; font-family: sans-serif; padding: 20px; border: 1px solid #ccc; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center;">
+    <span style="color: #00bfff; font-size: 24px; font-weight: bold;">Quick payment</span>
+    <span id="timer" style="font-size: 14px;">08:00</span>
+  </div>
+
+  <p style="font-family: Arial, sans-serif; font-size: 12px; color: #00c0f1;">1. Copy the UPI ID</p>
+
+  <div class="upi-container">
+    <span class="upi-label">UPI ID:</span>
+    <span class="upi-id" id="upiID">kumarchandan73234@oksbi</span>
+    <button class="k2-copy-button" id="k2button">Copy UPI</button>
+  </div>
+
+  <div class="qr-code">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?data=upi://pay?pa=kumarchandan73234@oksbi&pn=Mix%20Food%20Shop&cu=INR" alt="QR Code" width="150" height="150" />
+  </div>
+
+  <p style="text-align: center; font-family: Arial, sans-serif; font-size: 10px;">
+    Please note that the QR code can only be paid once. Please do not pay repeatedly.
+  </p>
+
+  <p style="font-family: Arial, sans-serif; font-size: 12px; color: #00c0f1;">
+    2. Transfer the amount you want to recharge to us by UPI transfer
+  </p>
+
+  <div class="container">
+    <a class="button" href="upi://pay?pa=kumarchandan73234@oksbi&pn=Mix%20Food%20Shop&cu=INR" target="_blank">
+      <img src="https://i.ibb.co/B5smB2z5/pngwing-com-1.png" alt="Paytm" style="height: 22px;" />
+    </a>
+    <a class="button" href="upi://pay?pa=kumarchandan73234@oksbi&pn=Mix%20Food%20Shop&cu=INR" target="_blank">
+
+<img src="https://i.ibb.co/GfSxF6nV/Phone-Pe-Logo-svg.png" alt="PhonePe" style="height: 24px;" />
+    </a>
+    <a class="button" href="upi://pay?pa=kumarchandan73234@oksbi&pn=Mix%20Food%20Shop&cu=INR" target="_blank">
+      <img src="https://i.ibb.co/27xK6z5Z/pngwing-com.png" alt="Google Pay" style="height: 24px;" />
+    </a>
+    <a class="button" href="upi://pay?pa=kumarchandan73234@oksbi&pn=Mix%20Food%20Shop&cu=INR" target="_blank">
+      <img src="https://i.ibb.co/DDFjKj2R/pngwing-com-2.png" alt="UPI" style="height: 24px;" />
+    </a>
+  </div>
+
+  <p style="font-family: Arial, sans-serif; font-size: 12px; color: #00c0f1;">
+    3. Enter Ref No. (not a mobile number)
+  </p>
+
+  <form class="utr-form">
+    <label for="utr">UTR</label>
+    <input type="text" id="utr" placeholder="12-digit UTR" maxlength="12" />
+    <button type="submit">Submit</button>
+  </form>
+
+  <p class="info-message">
+    Important reminder: After completing the UPI transaction, please backfill RefNo./UTR No./Google Pay: UPI Transaction ID / Freecharge: Transaction ID (12 digits). If you do not backfill UTR, 100% of the deposit transaction will fail. Please be sure to backfill!!!
+  </p>
+
+  <div style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 6px; padding: 6px; width: fit-content; font-family: Arial, sans-serif; margin: 20px auto;">
+    <div style="background-color: #00c0f1; padding: 12px; display: flex; align-items: center; justify-content: center; border-top-left-radius: 6px; border-bottom-left-radius: 6px;">
+      <div style="width: 16px; height: 24px; border: 2px solid white;"></div>
+    </div>
+    <div style="padding: 0 10px; color: #00c0f1; font-size: 14px;">
+      Warning: Please confirm that the account information is correct and use the account to pay, otherwise the above payment will not be completed correctly!
+    </div>
+  </div>
+
+  <script>
+    let totalSeconds = 8 * 60;
+    const timerDisplay = document.getElementById("timer");
+
+    function updateTimer() {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      timerDisplay.textContent = ${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')};
+      if (totalSeconds > 0) {
+        totalSeconds--;
+        setTimeout(updateTimer, 1000);
+      } else {
+        timerDisplay.textContent = "00:00";
+      }
+    }
+
+    updateTimer();
+
+    function copyFunction() {
+      const copyText = document.getElementById("upiID").textContent;
+      const textArea = document.createElement('textarea');
+      textArea.textContent = copyText;
+      document.body.append(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      document.getElementById('k2button').innerText = "Copied";
+      setTimeout(() => {
+        document.getElementById('k2button').innerText = "Copy UPI";
+      }, 1500);
+      textArea.remove();
+    }
+
+    document.getElementById('k2button').addEventListener('click', copyFunction);
+  </script>
+</body>
+</html>
